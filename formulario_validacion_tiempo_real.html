@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Archivo CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Iconos Tabler -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+    <title>Formulario de Registro</title>
+</head>
+<body>
+
+<div class="form-wrap">
+  <h2 class="sr-only">
+    Formulario de registro con validación en tiempo real
+  </h2>
+
+  <div class="form-header">
+    <h2>Crear cuenta</h2>
+    <p>Completa todos los campos para continuar</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progreso del formulario</span>
+      <span id="pct">0 / 5</span>
+    </div>
+
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="prog"></div>
+    </div>
+  </div>
+
+  <div id="form-fields">
+
+    <div class="field">
+      <label>
+        <i class="ti ti-user" aria-hidden="true"></i>
+        Nombre
+      </label>
+
+      <div class="input-wrap">
+        <i class="ti ti-user icon-field" aria-hidden="true"></i>
+
+        <input type="text"
+               id="nombre"
+               placeholder="Tu nombre completo"
+               autocomplete="name">
+
+        <i class="status-icon ti" id="si-nombre" aria-hidden="true"></i>
+      </div>
+
+      <div class="hint" id="h-nombre">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        Mínimo 3 caracteres
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <i class="ti ti-map-pin" aria-hidden="true"></i>
+        Dirección
+      </label>
+
+      <div class="input-wrap">
+        <i class="ti ti-map-pin icon-field" aria-hidden="true"></i>
+
+        <input type="text"
+               id="direccion"
+               placeholder="Calle, número, ciudad"
+               autocomplete="street-address">
+
+        <i class="status-icon ti" id="si-direccion" aria-hidden="true"></i>
+      </div>
+
+      <div class="hint" id="h-direccion">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        Mínimo 5 caracteres
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <i class="ti ti-phone" aria-hidden="true"></i>
+        Teléfono
+      </label>
+
+      <div class="input-wrap">
+        <i class="ti ti-phone icon-field" aria-hidden="true"></i>
+
+        <input type="tel"
+               id="telefono"
+               placeholder="0987654321"
+               maxlength="10"
+               autocomplete="tel">
+
+        <i class="status-icon ti" id="si-telefono" aria-hidden="true"></i>
+      </div>
+
+      <div class="hint" id="h-telefono">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        Máximo 10 dígitos
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <i class="ti ti-mail" aria-hidden="true"></i>
+        Correo electrónico
+      </label>
+
+      <div class="input-wrap">
+        <i class="ti ti-mail icon-field" aria-hidden="true"></i>
+
+        <input type="email"
+               id="email"
+               placeholder="ejemplo@correo.com"
+               autocomplete="email">
+
+        <i class="status-icon ti" id="si-email" aria-hidden="true"></i>
+      </div>
+
+      <div class="hint" id="h-email">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        Formato: usuario@dominio.com
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        <i class="ti ti-lock" aria-hidden="true"></i>
+        Contraseña
+      </label>
+
+      <div class="input-wrap">
+        <i class="ti ti-lock icon-field" aria-hidden="true"></i>
+
+        <input type="password"
+               id="pass"
+               placeholder="Tu contraseña secreta"
+               autocomplete="new-password">
+
+        <span class="pw-toggle"
+              id="pw-eye"
+              role="button"
+              aria-label="Mostrar contraseña">
+          <i class="ti ti-eye" aria-hidden="true"></i>
+        </span>
+
+        <i class="status-icon ti" id="si-pass" aria-hidden="true"></i>
+      </div>
+
+      <div class="strength-bar">
+        <span id="sb1"></span>
+        <span id="sb2"></span>
+        <span id="sb3"></span>
+        <span id="sb4"></span>
+      </div>
+
+      <div class="strength-label" id="strength-lbl"></div>
+
+      <div class="hint" id="h-pass">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        Mínimo 6 caracteres
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" disabled>
+      Crear cuenta
+    </button>
+
+  </div>
+
+  <div class="success-msg" id="success-msg">
+    <i class="ti ti-circle-check" aria-hidden="true"></i>
+
+    <strong>¡Registro exitoso!</strong><br>
+
+    <span>
+      Tu cuenta ha sido creada correctamente.
+    </span>
+  </div>
+</div>
+
+<!-- Archivo JavaScript -->
+<script>
+  const rules = {
+    nombre:   v => v.trim().length >= 3,
+    direccion:v => v.trim().length >= 5,
+    telefono: v => /^\d{1,10}$/.test(v) && v.length <= 10,
+    email:    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    pass:     v => v.length >= 6
+};
+
+const msgs = {
+    nombre:    ['Mínimo 3 caracteres', '¡Nombre válido!', 'Muy corto — mínimo 3 caracteres'],
+    direccion: ['Mínimo 5 caracteres', '¡Dirección válida!', 'Muy corta — mínimo 5 caracteres'],
+    telefono:  ['Máximo 10 dígitos',   '¡Teléfono válido!', 'Solo dígitos, máximo 10'],
+    email:     ['Formato: usuario@dominio.com', '¡Correo válido!', 'Formato inválido'],
+    pass:      ['Mínimo 6 caracteres', '¡Contraseña válida!', 'Muy corta — mínimo 6 caracteres']
+};
+
+const state = { nombre:null, direccion:null, telefono:null, email:null, pass:null };
+
+function setField(id, valid) {
+    const inp = document.getElementById(id);
+    const si  = document.getElementById('si-' + id);
+    const h   = document.getElementById('h-' + id);
+    const m   = msgs[id];
+    inp.classList.toggle('valid',   valid === true);
+    inp.classList.toggle('invalid', valid === false);
+    si.classList.toggle('ok',  valid === true);
+    si.classList.toggle('err', valid === false);
+    si.classList.toggle('ti-circle-check', valid === true);
+    si.classList.toggle('ti-circle-x',     valid === false);
+    h.className = 'hint' + (valid===true?' ok': valid===false?' err':'');
+    if (valid === null) { h.innerHTML = `<i class="ti ti-info-circle" style="font-size:13px" aria-hidden="true"></i>${m[0]}`; return; }
+    const icon = valid ? 'ti-check' : 'ti-x';
+    h.innerHTML = `<i class="ti ${icon}" style="font-size:13px" aria-hidden="true"></i>${valid ? m[1] : m[2]}`;
+}
+
+function updateProgress() {
+    const done = Object.values(state).filter(v => v === true).length;
+    const pct = Math.round((done / 5) * 100);
+    const bar = document.getElementById('prog');
+    bar.style.width = pct + '%';
+    const cols = ['#E24B4A','#BA7517','#EF9F27','#1D9E75','#0F6E56'];
+    bar.style.background = done === 0 ? '#888' : cols[done - 1];
+    document.getElementById('pct').textContent = done + ' / 5';
+    document.getElementById('submit-btn').disabled = done < 5;
+}
+
+function validate(id) {
+    const v = document.getElementById(id).value;
+    if (!v) { state[id] = null; setField(id, null); updateProgress(); return; }
+    const ok = rules[id](v);
+    state[id] = ok;
+    setField(id, ok);
+    updateProgress();
+}
+
+function passwordStrength(v) {
+    let score = 0;
+    if (v.length >= 6)  score++;
+    if (v.length >= 10) score++;
+    if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+    if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) score++;
+    const colors = ['#E24B4A','#BA7517','#EF9F27','#1D9E75'];
+    const labels = ['Muy débil','Débil','Buena','Fuerte'];
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('sb'+i).style.background = i <= score ? colors[score-1] : 'var(--color-border-tertiary)';
+    }
+    document.getElementById('strength-lbl').textContent = v.length ? labels[score-1] || '' : '';
+    document.getElementById('strength-lbl').style.color = score ? colors[score-1] : 'var(--color-text-tertiary)';
+}
+
+['nombre','direccion','email'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => validate(id));
+});
+
+document.getElementById('telefono').addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g,'').slice(0,10);
+    validate('telefono');
+});
+
+document.getElementById('pass').addEventListener('input', function() {
+    validate('pass');
+    passwordStrength(this.value);
+});
+
+document.getElementById('pw-eye').addEventListener('click', function() {
+    const inp = document.getElementById('pass');
+    const ico = this.querySelector('i');
+    if (inp.type === 'password') {
+      inp.type = 'text'; ico.className = 'ti ti-eye-off';
+    } else {
+      inp.type = 'password'; ico.className = 'ti ti-eye';
+    }
+});
+
+document.getElementById('submit-btn').addEventListener('click', function() {
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+});
+
+</script>
+
+</body>
+</html>
